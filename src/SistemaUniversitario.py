@@ -5,8 +5,16 @@ class SistemaUniversitario:
     def __init__(self):
         self.campus = []
 
+    def criar_exemplo(self):
+        endereco_itapaje = Endereco("Rua Francisco José de Oliveira", 596, "Santa Rita", "Itapajé")
+        campus_itapaje = Campus("008", "Jardins de Anita", endereco_itapaje)
+
+        self.campus.append(campus_itapaje)
+
+        campus_itapaje.criar_exemplo_curso()
+
     def criar_campus(self):
-        codigo = int(input("Código do campus: "))
+        codigo = input("Código do campus: ")
         nome = input("Nome do campus: ")
         logradouro = input("Logradouro: ")
         numero = int(input("Número: "))
@@ -30,14 +38,14 @@ class SistemaUniversitario:
             print(f"{c.codigo} - {c.nome}")
 
     def buscar_campus(self):
-        codigo = int(input("Código do campus: "))
+        codigo = input("Código do campus: ")
         for c in self.campus:
             if c.codigo == codigo:
                 return c
         return None
 
     def remover_campus(self):
-        codigo = int(input("Código do campus a remover: "))
+        codigo = input("Código do campus a remover: ")
         self.campus = [c for c in self.campus if c.codigo != codigo]
         print("Campus removido.")
 

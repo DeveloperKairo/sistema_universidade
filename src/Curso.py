@@ -6,8 +6,12 @@ class Curso:
         self.nome = nome
         self.disciplinas = []
 
+    def adicionar_exemplo_disciplina(self):
+        disciplina_poo = Disciplina("004", "Programação Orientada a Objetos", 64)
+        self.disciplinas.append(disciplina_poo)
+
     def adicionar_disciplina(self):
-        codigo = int(input("Código da disciplina: "))
+        codigo = input("Código da disciplina: ")
         nome = input("Nome da disciplina: ")
         horas = int(input("Carga horária: "))
 
@@ -18,11 +22,11 @@ class Curso:
         disciplina.imprimir_informacoes()
 
     def remover_disciplina(self):
-        codigo = int(input("Código da disciplina a remover: "))
+        codigo = input("Código da disciplina a remover: ")
         self.disciplinas = [d for d in self.disciplinas if d.codigo != codigo]
 
     def editar_disciplina(self):
-        codigo = int(input("Código da disciplina a editar: "))
+        codigo = input("Código da disciplina a editar: ")
         for d in self.disciplinas:
             if d.codigo == codigo:
                 d.nome = input("Novo nome: ") or d.nome

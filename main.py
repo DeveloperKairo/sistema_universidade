@@ -1,6 +1,7 @@
 from src.SistemaUniversitario import SistemaUniversitario
 
 sistema = SistemaUniversitario()
+sistema.criar_exemplo()
 
 def menu_principal():
     print("""
@@ -19,8 +20,8 @@ def menu_campus(campus):
 1 - Criar curso
 2 - Listar cursos
 3 - Entrar em um curso
-4 - Editar curso
-5 - Excluir curso
+4 - Editar campus
+5 - Excluir campus
 0 - Voltar
 """)
 

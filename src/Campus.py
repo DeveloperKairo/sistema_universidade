@@ -7,8 +7,14 @@ class Campus:
         self.endereco = endereco
         self.cursos = []
 
+    def criar_exemplo_curso(self):
+        curso_ads = Curso("001", "Análise e Desenvolvimento dee Sistemas")
+        self.cursos.append(curso_ads)
+
+        curso_ads.adicionar_exemplo_disciplina()
+
     def adicionar_curso(self):
-        codigo_curso = int(input("Código do curso: "))
+        codigo_curso = input("Código do curso: ")
         nome_curso = input("Nome do curso: ")
 
         curso = Curso(codigo_curso, nome_curso)
@@ -25,14 +31,14 @@ class Campus:
             print(f"{c.codigo} - {c.nome}")
 
     def buscar_curso(self):
-        codigo = int(input("Código do curso: "))
+        codigo = input("Código do curso: ")
         for c in self.cursos:
             if c.codigo == codigo:
                 return c
         return None
 
     def remover_curso(self):
-        codigo = int(input("Código do curso: "))
+        codigo = input("Código do curso: ")
         self.cursos = [c for c in self.cursos if c.codigo != codigo]
 
     def editar_campus(self):
